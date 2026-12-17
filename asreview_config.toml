@@ -22,6 +22,10 @@ ALLOW_ACCOUNT_CREATION = true
 SECURITY_PASSWORD_SALT = "abCDefGH"
 # EMAIL_VERIFICATION = true
 
+## Ask users to acknowledge a notice before they sign in. true shows the
+## built-in demo server notice; a string shows your own text (markdown).
+# LOGIN_NOTICE = true
+
 
 # Email server
 # ============
