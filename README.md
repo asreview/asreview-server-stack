@@ -266,6 +266,34 @@ verified before they deliver messages; the provider's documentation describes ho
 After changing the configuration, restart the containers for the changes to take
 effect.
 
+## Login notice (optional)
+
+A notice can be shown before users sign in or create a profile. Users must click
+**I understand** before the sign-in form appears, which makes the notice hard to
+miss. This is useful for demo or test servers. The notice is enabled in
+`asreview_config.toml`:
+
+```
+LOGIN_NOTICE = true
+```
+
+With `true`, the built-in demo server notice is shown: the server is for academic
+and experimental use only, has no backups, and must not hold sensitive data. To
+show other text instead, set `LOGIN_NOTICE` to a string, which may contain
+Markdown:
+
+```
+LOGIN_NOTICE = """
+This server is for **teaching** only. Do not upload personal data.
+"""
+```
+
+Users see the notice once per browser tab. The option requires a version of
+ASReview LAB that supports it (added in
+[asreview/asreview#2655](https://github.com/asreview/asreview/pull/2655)); older
+versions ignore it. After changing the configuration, restart the containers for
+the changes to take effect.
+
 ## Upgrading security: migrate to HTTPS
 
 This section assumes that the steps in the preceding sections have been completed and that the application runs correctly over plain HTTP.
