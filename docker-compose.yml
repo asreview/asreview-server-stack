@@ -39,7 +39,7 @@ services:
       & gunicorn -w ${WORKERS} -b \"0.0.0.0:5006\" \"asreview.webapp.app:create_app()\")"
 
   server:
-    image: nginx:1.27
+    image: nginx:1.30
     restart: always
     ports:
       - ${FRONTEND_EXTERNAL_PORT}:80

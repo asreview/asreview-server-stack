@@ -373,7 +373,7 @@ Replace the `asreview` service with:
 Replace the `server` service with:
 ```
   server:
-    image: nginx:1.27
+    image: nginx:1.30
     restart: always
     ports:
       - 80:80

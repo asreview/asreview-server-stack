@@ -1,26 +1,29 @@
 # First stage
-FROM python:3.11-slim AS builder
+FROM python:3.15-slim AS builder
 WORKDIR /app
 
-# Install asreview and its server dependencies from PyPI
+# Install asreview, its server dependencies and psycopg2 from PyPI.
+# psycopg2 is compiled here, so the final image needs no compiler.
 RUN apt-get update \
-    && pip install --upgrade pip \
+    && apt-get install -y --no-install-recommends build-essential libpq-dev \
+    && rm -rf /var/lib/apt/lists/* \
+    && pip install --no-cache-dir --upgrade pip \
     && pip3 install --user --no-cache-dir \
         "asreview>=3,<4" \
-        gunicorn
-        
+        gunicorn \
+        psycopg2
+
 # Second stage
-FROM python:3.11-slim
+FROM python:3.15-slim
 
 VOLUME /project_folder
 
 WORKDIR /app
 
-# Install psycopg2 as this can't be done in the first stage
-# https://stackoverflow.com/a/65352673
+# psycopg2 needs the libpq runtime library
 RUN apt-get update \
-    && apt-get install -y build-essential libpq-dev\
-    && pip3 install --user psycopg2
+    && apt-get install -y --no-install-recommends libpq5 \
+    && rm -rf /var/lib/apt/lists/*
 
 COPY --from=builder /root/.local /root/.local
 
