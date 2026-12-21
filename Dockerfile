@@ -1,5 +1,5 @@
 # First stage
-FROM python:3.11-slim AS builder
+FROM python:3.15-slim AS builder
 WORKDIR /app
 
 # Install asreview, its server dependencies and psycopg2 from PyPI.
@@ -14,7 +14,7 @@ RUN apt-get update \
         psycopg2
 
 # Second stage
-FROM python:3.11-slim
+FROM python:3.15-slim
 
 VOLUME /project_folder
 
